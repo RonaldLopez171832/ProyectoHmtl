@@ -309,6 +309,18 @@
       line-height:1.5;
     }
 
+    .copy-btn{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      width:100%;margin-top:14px;padding:12px 14px;
+      border:1px solid rgba(0,214,107,.35);border-radius:12px;
+      background:var(--green-dark);color:var(--green);
+      font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+    }
+    .copy-btn:hover:not(:disabled){background:rgba(0,214,107,.23)}
+    .copy-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+    .copy-btn:disabled{opacity:.45;cursor:not-allowed}
+    .copy-status{display:block;min-height:1em;margin-top:6px;font-size:12px;color:var(--muted)}
+
     .breakdown{
       margin-top:20px;
       padding:16px;
@@ -355,11 +367,9 @@
           <span class="currency">Bs</span>
           <input
             id="monto"
-            type="number"
+            type="text"
             inputmode="decimal"
-            step="0.01"
-            min="0"
-            placeholder="Ej.: 1500.50"
+            placeholder="Ej.: 1,500.50"
             autocomplete="off"
           >
         </div>
@@ -382,6 +392,8 @@
           <p class="explanation">
             Si emites factura, se calcula el monto ingresado más el 13%.
           </p>
+          <button class="copy-btn" id="copiarFactura" type="button" disabled>📋 Copiar monto</button>
+          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
         </article>
       </div>
 
@@ -401,29 +413,94 @@
     const montoInput = document.getElementById('monto');
     const sinFacturaEl = document.getElementById('sinFactura');
     const conFacturaEl = document.getElementById('conFactura');
-
-    const formatoBs = new Intl.NumberFormat('es-BO', {
+    const copiarBtn = document.getElementById('copiarFactura');
+    const copyStatus = document.getElementById('copyStatus');
+    const formatoBs = new Intl.NumberFormat('en-US', {
       minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+      maximumFractionDigits: 2,
+      useGrouping: true
     });
+    let valorFactura = '';
+
+    function formatearEntrada() {
+      const anterior = montoInput.value;
+      const cursor = montoInput.selectionStart ?? anterior.length;
+      const caracteresAntes = anterior.slice(0, cursor).replace(/[^0-9.]/g, '').length;
+      const limpio = anterior.replace(/[^0-9.]/g, '');
+      const punto = limpio.indexOf('.');
+      const entero = punto < 0 ? limpio : limpio.slice(0, punto);
+      const decimal = punto < 0 ? '' : limpio.slice(punto + 1).replace(/\./g, '').slice(0, 2);
+      const agrupado = entero.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      montoInput.value = agrupado + (punto < 0 ? '' : '.' + decimal);
+      let pos = 0, cont = 0;
+      while (pos < montoInput.value.length && cont < caracteresAntes) {
+        if (montoInput.value[pos] !== ',') cont++;
+        pos++;
+      }
+      montoInput.setSelectionRange(pos, pos);
+    }
 
     function actualizarCalculo() {
-      const monto = parseFloat(montoInput.value);
-
+      const limpio = montoInput.value.replace(/,/g, '');
+      const monto = limpio === '' || limpio === '.' ? NaN : Number(limpio);
+      copyStatus.textContent = '';
       if (!Number.isFinite(monto) || monto < 0) {
         sinFacturaEl.textContent = 'Bs 0.00';
         conFacturaEl.textContent = 'Bs 0.00';
+        valorFactura = '';
+        copiarBtn.disabled = true;
         return;
       }
-
       const conRetencion = monto * 0.84;
       const conFactura = monto * 1.13;
-
       sinFacturaEl.textContent = `Bs ${formatoBs.format(conRetencion)}`;
-      conFacturaEl.textContent = `Bs ${formatoBs.format(conFactura)}`;
+      const facturaFormateada = formatoBs.format(conFactura);
+      conFacturaEl.textContent = `Bs ${facturaFormateada}`;
+      valorFactura = facturaFormateada.replace(/,/g, '');
+      copiarBtn.disabled = false;
     }
 
-    montoInput.addEventListener('input', actualizarCalculo);
+    function copiarAlternativo(valor) {
+      const campo = document.createElement('textarea');
+      campo.value = valor;
+      campo.style.position = 'fixed';
+      campo.style.opacity = '0';
+      campo.setAttribute('readonly', '');
+      document.body.appendChild(campo);
+      campo.select();
+      campo.setSelectionRange(0, valor.length);
+      try { return document.execCommand('copy'); }
+      finally { campo.remove(); }
+    }
+
+    copiarBtn.addEventListener('click', async () => {
+      if (!valorFactura) return;
+      const valor = valorFactura;
+      try {
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard no disponible');
+          await navigator.clipboard.writeText(valor);
+        } catch (error) {
+          if (!copiarAlternativo(valor)) throw new Error('No se pudo copiar');
+        }
+        copyStatus.textContent = `✓ Copiado: ${valor}`;
+      } catch (error) {
+        copyStatus.textContent = `No se pudo copiar. Copia manualmente: ${valor}`;
+      }
+    });
+
+    montoInput.addEventListener('input', () => {
+      formatearEntrada();
+      actualizarCalculo();
+    });
+    montoInput.addEventListener('blur', () => {
+      const limpio = montoInput.value.replace(/,/g, '');
+      if (limpio !== '' && limpio !== '.' && Number.isFinite(Number(limpio))) {
+        montoInput.value = formatoBs.format(Number(limpio));
+      }
+      actualizarCalculo();
+    });
+    actualizarCalculo();
   </script>
 </body>
 </html>

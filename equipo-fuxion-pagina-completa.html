@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d15">
+  <meta name="description" content="Descubre cómo funcionan las ventas y comisiones de un distribuidor FuXion. Mira dos videos y consulta con Ronald López cómo empezar en Bolivia.">
+  <meta property="og:title" content="Ingresando al mundo de las compras digitales | Ronald López">
+  <meta property="og:description" content="Conoce cómo puede generar ingresos un distribuidor FuXion por sus ventas y por las de su equipo, según el plan de compensación.">
+  <meta property="og:image" content="https://ronald-lopez.com/_assets/media/0601ab683d4d17883a9d0d429a89d83c.png">
+  <title>Ingresando al mundo de las ventas digitales | Ronald López</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --background: #080d15;
+  --panel: #101925;
+  --text: #f5f8fc;
+  --muted: #b8c6d9;
+  --blue: #6ac7ff;
+  --line: #28384d;
+  font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--text); }
+a { color: var(--blue); text-underline-offset: .24em; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+p { color: var(--muted); line-height: 1.65; }
+.wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.nav { min-height: 4.5rem; display: flex; align-items: center; gap: clamp(.85rem, 3vw, 2rem); }
+.nav a { text-decoration: none; color: var(--text); }
+.brand { margin-right: auto; font-weight: 850; }
+.brand span, h1 em { color: var(--blue); }
+.hero {
+  background: radial-gradient(ellipse at 80% 35%, #153354 0, transparent 55%), var(--background);
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.label { color: var(--blue); font-size: .875rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+h1, h2, h3 { line-height: 1.05; letter-spacing: -.045em; margin: 0; }
+h1 { font-size: clamp(3.4rem, 8vw, 7rem); font-weight: 850; }
+h1 em { display: block; font-style: normal; }
+h2 { font-size: clamp(2.1rem, 5vw, 4rem); }
+h3 { font-size: clamp(1.6rem, 3.6vw, 2.65rem); }
+.intro { max-width: 33rem; font-size: 1.15rem; margin-block: 1.4rem 1.8rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 3.15rem; padding: .75rem 1.2rem; border-radius: .5rem; text-decoration: none; font-weight: 750; }
+.primary { background: var(--blue); color: #06111d; }
+.primary:hover { background: #a6dfff; }
+.outline { border: 1px solid #6095b9; color: var(--text); }
+.outline:hover { background: #16314b; }
+.portrait { margin: 0; position: relative; border: 1px solid #416282; border-radius: 1rem; overflow: hidden; background: var(--panel); }
+.portrait img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 32%; }
+.portrait figcaption { display: grid; gap: .3rem; padding: 1rem 1.2rem; background: #101c2c; }
+.portrait span { color: var(--muted); }
+.videos { padding-block: clamp(3rem, 8vw, 6rem); }
+.lesson { display: grid; grid-template-columns: 1fr 1.35fr; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding: clamp(1.2rem, 4vw, 3rem); margin-top: 1.4rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); }
+.lesson iframe { display: block; width: 100%; border: 1px solid var(--line); border-radius: .75rem; background: var(--background); }
+.youtube { aspect-ratio: 16 / 9; }
+.lesson .tiktok { width: min(100%, 325px); aspect-ratio: 325 / 578; justify-self: center; }
+.contact { background: #12243a; border: 1px solid #355777; border-radius: 1rem; padding: clamp(1.5rem, 6vw, 4.5rem); }
+footer { padding-block: 2.5rem; }
+footer p { max-width: 46rem; margin-bottom: 0; font-size: .875rem; }
+@media (max-width: 720px) {
+  .hero-grid, .lesson { grid-template-columns: 1fr; }
+  .hero-grid { padding-block: 2.5rem; gap: 1.5rem; }
+  .hero h1 { font-size: clamp(2rem, 8.5vw, 3.75rem); }
+  .hero .intro { font-size: 1rem; margin-block: 1rem 1.25rem; }
+  .hero .button { width: 100%; }
+  .portrait { width: 100%; max-width: 29rem; }
+  .portrait img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 420px) {
+  .actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: 1.4rem; }
+.choices a { display: grid; gap: .4rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); color: var(--text); text-decoration: none; }
+.choices a:hover, .choices a[aria-current="step"] { border-color: var(--blue); background: #16314b; }
+.choices span { color: var(--muted); }
+.lesson[hidden] { display: none; }
+.next { margin-top: 1.25rem; }
+section[id], article[id] { scroll-margin-top: 1rem; }
+.facts { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
+.facts li { display: grid; gap: .25rem; }
+.facts strong { color: var(--blue); font-size: 1.5rem; }
+.facts span { color: var(--muted); font-size: .875rem; }
+@media (max-width: 650px) {
+  .choices { grid-template-columns: 1fr; }
+  .choices a { padding: .85rem 1rem; }
+  .lesson iframe { grid-row: 1; }
+}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">Ronald López <span>FX</span></a>
+      <a href="#videos">Explorar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="label">FuXion en Bolivia</p>
+          <h1>Ingresando al mundo de las <em>ventas digitales</em></h1>
+          <p class="intro">FuXion desarrolla productos de nutrición y bienestar y los comercializa a través de distribuidores independientes.</p>
+          <ul class="facts" aria-label="Trayectoria de FuXion">
+            <li><strong>20 años</strong><span>Desde 2006</span></li>
+            <li><strong>+35 países</strong><span>Presencia internacional</span></li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="#video-negocio">Ver qué es FuXion</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="https://ronald-lopez.com/_assets/media/0601ab683d4d17883a9d0d429a89d83c.png" alt="Retrato de Ronald López" fetchpriority="high">
+          <figcaption><strong>Ronald López</strong><span>Emprendedor y desarrollador de software</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap videos" id="videos" aria-labelledby="video-heading">
+      <h2 id="video-heading">Conoce FuXion en cuatro videos</h2>
+      <nav class="choices" aria-label="Pasos de la presentación">
+        <a href="#video-negocio" data-step="video-negocio"><strong>1. Qué es FuXion</strong><span>La empresa y sus productos</span></a>
+        <a href="#video-ventas" data-step="video-ventas"><strong>2. Cómo se gana dinero</strong><span>Ventas propias y comisiones</span></a>
+        <a href="#video-plan" data-step="video-plan"><strong>3. Plan de pagos completo</strong><span>Bonos y modelo de negocio</span></a>
+        <a href="#video-productos" data-step="video-productos"><strong>4. Detalle de los productos</strong><span>Catálogo FuXion Bolivia</span></a>
+      </nav>
+      <article class="lesson" id="video-negocio">
+        <div>
+          <p class="label">Video 1 de 4</p>
+          <h3 tabindex="-1">¿Qué es FuXion?</h3>
+          <p>Conoce qué productos ofrece FuXion y qué hace un distribuidor independiente.</p>
+          <a href="https://youtube.com/shorts/Dw3n2zdSw_E" target="_blank" rel="noopener noreferrer">Abrir video</a>
+          <div class="actions next"><a class="button primary" href="#video-ventas" data-step="video-ventas">Ver cómo se gana dinero</a></div>
+        </div>
+       <iframe width="347" height="616" src="https://www.youtube.com/embed/Dw3n2zdSw_E" title="Qué es Fuxion" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+      <article class="lesson" id="video-ventas">
+        <div>
+          <p class="label">Video 2 de 4</p>
+          <h3 tabindex="-1">¿Cómo se gana dinero con FuXion?</h3>
+          <p>Puedes ganar por tus ventas a clientes y, si formas un equipo, recibir comisiones por las ventas que genere según el plan de compensación. Este video se enfoca en las ventas digitales.</p>
+          <a href="https://www.youtube.com/shorts/eW1S5ZJLF2M" target="_blank" rel="noopener noreferrer">Abrir video</a>
+          <div class="actions next"><a class="button primary" href="#video-plan" data-step="video-plan">Ver el plan de pagos completo</a></div>
+        </div>
+       <iframe width="347" height="616" src="https://www.youtube.com/embed/eW1S5ZJLF2M" title="Cómo generar ingresos con Fuxion paso a paso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+      <article class="lesson" id="video-plan">
+        <div>
+          <p class="label">Video 3 de 4</p>
+          <h3 tabindex="-1">Plan de pagos completo</h3>
+          <p>Profundiza en el modelo de negocio con un video de la academia Leonex sobre los bonos. Consulta con Ronald qué requisitos y condiciones del plan se aplican en Bolivia.</p>
+          <a href="https://player.vimeo.com/video/1222521849?h=04eac26a86&title=0&autopause=0&app_id=122963" target="_blank" rel="noopener noreferrer">Abrir video</a>
+          <div class="actions next"><a class="button primary" href="#video-productos" data-step="video-productos">Ver detalle de los productos</a></div>
+        </div>
+       <iframe src="https://player.vimeo.com/video/1222521849?h=04eac26a86&amp;title=0&amp;autopause=0&amp;app_id=122963" width="426" height="240" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="03 Negocio MASTER" data-ready="true"></iframe>
+      </article>
+      <article class="lesson" id="video-productos">
+        <div>
+          <p class="label">Video 4 de 4</p>
+          <h3 tabindex="-1">Detalle de los productos</h3>
+          <p>Explora el catálogo de FuXion  y familiarízate con los productos que podrías ofrecer como distribuidor.</p>
+          <a href="https://player.vimeo.com/video/1247480522?h=971d14f41c&title=0&autopause=0&app_id=122963" target="_blank" rel="noopener noreferrer">Abrir video </a>
+          <div class="actions next"><a class="button primary" href="#contacto">Consultar cómo empezar</a></div>
+        </div>
+       <iframe src="https://player.vimeo.com/video/1247480522?h=971d14f41c&title=0&autopause=0&app_id=122963" width="426" height="240" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="03 Negocio MASTER" data-ready="true"></iframe>
+      </article>
+    </section>
+
+    <section class="wrap contact" id="contacto" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">¿Quieres conocer los requisitos para empezar?</h2>
+      <p>Escríbeme para conocer los requisitos, los costos y los primeros pasos antes de decidir.</p>
+      <div class="actions">
+        <a class="button primary" href="https://wa.me/59177302270?text=Hola%20Ronald%2C%20quiero%20ser%20distribuidor%20FuXion%20en%20Bolivia.%20%C2%BFC%C3%B3mo%20puedo%20empezar%3F" target="_blank" rel="noopener noreferrer">Consultar requisitos por WhatsApp</a>
+        <a class="button outline" href="https://wa.me/59177302270?text=Hola%20Ronald%2C%20tengo%20algunas%20preguntas%20sobre%20el%20negocio%20FuXion." target="_blank" rel="noopener noreferrer">Tengo preguntas</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <strong>Ronald López FX</strong>
+    <p>Oportunidad de emprendimiento independiente. Los ingresos dependen de la actividad comercial y los resultados individuales. No están garantizados.</p>
+  </footer>
+  <script>
+const steps = [...document.querySelectorAll('.lesson[id]')];
+const navigation = document.querySelectorAll('.choices [data-step]');
+
+function showCurrentVideo() {
+  const requestedStep = steps.find(step => '#' + step.id === location.hash);
+  const activeStep = requestedStep ?? steps.find(step => !step.hidden) ?? steps[0];
+
+  for (const step of steps) {
+    const hideStep = step !== activeStep;
+    if (hideStep && !step.hidden && requestedStep) {
+      const player = step.querySelector('iframe');
+      player.src = player.src;
+    }
+    step.hidden = hideStep;
+  }
+
+  for (const link of navigation) {
+    if (link.dataset.step === activeStep.id) {
+      link.setAttribute('aria-current', 'step');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+
+  if (requestedStep) {
+    requestedStep.querySelector('h3').focus({ preventScroll: true });
+    requestedStep.scrollIntoView();
+  }
+}
+
+showCurrentVideo();
+window.addEventListener('hashchange', showCurrentVideo);
+  </script>
+</body>
+</html>
